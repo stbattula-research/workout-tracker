@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#30D158">
+<title>Workout Tracker — 26-Week Lean Muscle Plan</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="app-header">
+  <h1>Workout Tracker</h1>
+  <p class="subtitle">26-week lean muscle plan &middot; built from Venkat's program</p>
+  <p class="goal">Goal: lean muscle, 15% body fat. Every exercise is from Venkat's own library — nothing added from outside.</p>
+</header>
+
+<nav class="view-tabs" role="tablist">
+  <button id="tab-plan" class="view-tab active" type="button">Plan</button>
+  <button id="tab-progress" class="view-tab" type="button">Progress</button>
+</nav>
+
+<main id="plan-view">
+  <section class="week-picker-wrap">
+    <div class="week-meta">
+      <span id="week-title"></span>
+      <span id="week-dates" class="muted"></span>
+    </div>
+    <div id="week-picker" class="week-picker" aria-label="Choose week"></div>
+    <p id="week-summary" class="week-summary"></p>
+  </section>
+
+  <section id="day-tabs" class="day-tabs" aria-label="Choose day"></section>
+
+  <section id="day-content"></section>
+</main>
+
+<main id="progress-view" hidden>
+  <h2>Your logged weights</h2>
+  <p class="muted">Everything you log is saved on this device only (browser storage). Nothing is sent anywhere.</p>
+  <div id="progress-content"></div>
+</main>
+
+<footer class="app-footer">
+  <p>Plan structure: Rotation A (Legs + Shoulders start) and Rotation B (Chest + Triceps start) alternate every week, the way Venkat has run it since Sep 2026. Each 4-week block cycles his rep schemes: 2 lean weeks, 1 high-rep week, 1 heavy week.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
