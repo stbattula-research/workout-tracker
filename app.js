@@ -674,7 +674,7 @@
     let h = "<h1>Settings</h1>";
     h += '<h2>Units & look</h2><div class="card"><div class="set-row"><span>Weights</span>' + seg("unit", [["kg", "kg"], ["lb", "lb"]]) + "</div>" +
       '<div class="set-row"><span>Appearance</span>' + seg("theme", [["system", "Auto"], ["light", "Light"], ["dark", "Dark"]]) + "</div>" +
-      '<div class="set-row"><span>Muscle highlight</span>' + seg("mus", [["red", "Red"], ["green", "Green"]]) + "</div></div>";
+      '<div class="set-row"><span>Muscle highlight</span>' + seg("mus", [["red", "Orange"], ["green", "Green"]]) + "</div></div>";
     h += '<h2>Your data</h2><div class="card"><div class="prose"><p>Everything is saved only in this browser on this phone — nothing is uploaded. <b>' + nLogs + " logged exercise" + (nLogs === 1 ? "" : "s") + "</b> on this device.</p><p>Clearing Safari’s website data erases it, so export a backup now and then (e.g. to Files or iCloud Drive).</p></div>" +
       '<div style="margin-top:14px"><button type="button" class="btn primary" id="export-btn">Export backup</button><button type="button" class="btn" id="import-btn">Import backup</button></div></div>';
     h += '<h2>About the plan</h2><div class="card prose">' +

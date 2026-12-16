@@ -225,18 +225,22 @@ const Figure = (function () {
   const seg = (p, q, w, cls) => '<line class="' + cls + '" x1="' + f1(p[0]) + '" y1="' + f1(p[1]) + '" x2="' + f1(q[0]) + '" y2="' + f1(q[1]) + '" stroke-width="' + w + '"/>';
   const E = {
     line: (p, q, cls) => '<line class="' + (cls || "eq") + '" x1="' + f1(p[0]) + '" y1="' + f1(p[1]) + '" x2="' + f1(q[0]) + '" y2="' + f1(q[1]) + '"/>',
-    pad: (p, q, w) => '<line class="pad" x1="' + f1(p[0]) + '" y1="' + f1(p[1]) + '" x2="' + f1(q[0]) + '" y2="' + f1(q[1]) + '"' + (w ? ' stroke-width="' + w + '"' : "") + "/>",
+    pad: (p, q, w) => {
+      const a = '" x1="' + f1(p[0]) + '" y1="' + f1(p[1]) + '" x2="' + f1(q[0]) + '" y2="' + f1(q[1]) + '"';
+      return '<line class="pad' + a + (w ? ' stroke-width="' + w + '"' : "") + "/>" + '<line class="padhi' + a + ' stroke-width="' + ((w || 8) * .28) + '"/>';
+    },
     poly: (pts, cls) => '<polyline class="' + (cls || "eq") + '" points="' + pts.map(pt).join(" ") + '"/>',
     circ: (c, r, cls) => '<circle class="' + (cls || "eq") + '" cx="' + f1(c[0]) + '" cy="' + f1(c[1]) + '" r="' + r + '"/>',
     rect: (x, y, w, h, cls, r) => '<rect class="' + (cls || "eq") + '" x="' + f1(x) + '" y="' + f1(y) + '" width="' + f1(w) + '" height="' + f1(h) + '" rx="' + (r == null ? 2 : r) + '"/>',
     /* weight plate seen face-on: black plate, rim, steel hub */
-    plate: (c, r) => { r = r || 13; return E.circ(c, r, "plt") + E.circ(c, r * .72, "pltr") + E.circ(c, 2.6, "hub"); },
-    disc: (c, r) => { r = r || 7; return E.circ(c, r, "plt") + E.circ(c, r * .55, "pltr") + E.circ(c, 1.8, "hub"); },
+    plate: (c, r) => { r = r || 13; return E.circ(c, r, "plt") + E.circ(c, r * .9, "pltr2") + E.circ(c, r * .68, "pltr") + E.circ(c, r * .42, "pltr2") + E.circ(c, 2.6, "hub"); },
+    disc: (c, r) => { r = r || 8.5; return E.circ(c, r, "plt") + E.circ(c, r * .78, "pltr2") + E.circ(c, r * .52, "pltr") + E.circ(c, 1.9, "hub"); },
     /* dumbbell seen lengthwise, axis at angle a */
     dbl: (c, a, len) => {
       const L = len || 9, d = V(a, 1), n = V(a + 90, 1);
-      const end = (k) => { const m = add(c, d, k); return '<line class="eqb" x1="' + f1(m[0] + n[0] * 6.5) + '" y1="' + f1(m[1] + n[1] * 6.5) + '" x2="' + f1(m[0] - n[0] * 6.5) + '" y2="' + f1(m[1] - n[1] * 6.5) + '"/>'; };
-      return E.line(add(c, d, -L), add(c, d, L), "eqbar") + end(-L) + end(L);
+      const pl = (k, h, w, cls) => { const m = add(c, d, k); return '<line class="' + cls + '" stroke-width="' + w + '" x1="' + f1(m[0] + n[0] * h) + '" y1="' + f1(m[1] + n[1] * h) + '" x2="' + f1(m[0] - n[0] * h) + '" y2="' + f1(m[1] - n[1] * h) + '"/>'; };
+      const end = (sg) => pl(sg * (L - 1), 7, 3, "eqb") + pl(sg * (L + 2), 6, 2.6, "eqb") + pl(sg * (L + 4.4), 4.6, 2.2, "eqb") + pl(sg * (L + 6.2), 1.8, 1.6, "eqcap");
+      return E.line(add(c, d, -L - 6), add(c, d, L + 6), "eqbar") + end(-1) + end(1);
     },
     /* bar across two hands (front view) with black plates */
     barF: (p, q, ext, plates) => {
@@ -247,6 +251,7 @@ const Figure = (function () {
         const n = V(a + 90, 1);
         [add(p, V(a, -(e - 6))), add(q, V(a, e - 6))].forEach(function (m) {
           s += '<line class="eqb2" x1="' + f1(m[0] + n[0] * 13) + '" y1="' + f1(m[1] + n[1] * 13) + '" x2="' + f1(m[0] - n[0] * 13) + '" y2="' + f1(m[1] - n[1] * 13) + '"/>';
+          s += '<line class="pltr2" x1="' + f1(m[0] + n[0] * 11) + '" y1="' + f1(m[1] + n[1] * 11) + '" x2="' + f1(m[0] - n[0] * 11) + '" y2="' + f1(m[1] - n[1] * 11) + '"/>';
         });
       }
       return s;
@@ -310,17 +315,40 @@ const Figure = (function () {
   const NEUTRAL_FRONT = ["quads", "calves", "abs", "obliques", "chest", "frontDelt", "sideDelt", "biceps", "forearms", "back"];
   const NEUTRAL_BACK = ["back", "glutes", "hamstrings", "calves", "rearDelt", "triceps", "forearms", "obliques"];
 
-  function regionPaths(M, keyOf, mus, frame, neutral, farCls) {
+  /* muscle fibres: lines running between the region's two long edges */
+  const FIB = [.2, .4, .6, .8];
+  function fibres(q, frame) {
+    const n = q.length, m = Math.floor((n - 1) / 2);
+    const A = q.slice(0, m + 1), B = q.slice(m + 1).reverse();
+    const at = (ch, f) => {
+      if (ch.length === 1) return ch[0];
+      const x = f * (ch.length - 1), i = Math.min(ch.length - 2, Math.floor(x)), k = x - i;
+      return [ch[i][0] + (ch[i + 1][0] - ch[i][0]) * k, ch[i][1] + (ch[i + 1][1] - ch[i][1]) * k];
+    };
+    let d = "";
+    FIB.forEach(function (f) {
+      const a = at(A, f), b = at(B, f);
+      const a2 = [a[0] + (b[0] - a[0]) * .14, a[1] + (b[1] - a[1]) * .14];
+      const b2 = [b[0] + (a[0] - b[0]) * .14, b[1] + (a[1] - b[1]) * .14];
+      const mid = [(a2[0] + b2[0]) / 2, (a2[1] + b2[1]) / 2 + (f - .5) * .12];
+      d += "M" + pt(frame(a2)) + "Q" + pt(frame(mid)) + " " + pt(frame(b2));
+    });
+    return d;
+  }
+  function regionPaths(M, keyOf, mus, frame, neutral, farCls, shade) {
     // frame(q) maps a region point [t, s] to screen
-    let s = "";
-    neutral.forEach(function (m) {
-      (M[m] || []).forEach(function (r) { if (r[0] === keyOf) s += '<path class="mn' + farCls + '" d="' + blob(r[1].map(frame)) + '"/>'; });
-    });
-    ["ms", "mp"].forEach(function (cls) {
-      (mus[cls] || []).forEach(function (m) {
-        (M[m] || []).forEach(function (r) { if (r[0] === keyOf) s += '<path class="' + cls + farCls + '" d="' + blob(r[1].map(frame)) + '"/>'; });
+    let s = shade ? '<path class="sh' + farCls + '" d="' + blob([[.04, -.98], [.5, -1], [.96, -.98], [.92, -.5], [.5, -.42], [.08, -.5]].map(frame)) + '"/>' : "";
+    const tgt = {};
+    ["ms", "mp"].forEach(function (cls) { (mus[cls] || []).forEach(function (m) { tgt[m] = cls; }); });
+    const draw = function (m, cls) {
+      (M[m] || []).forEach(function (r) {
+        if (r[0] !== keyOf) return;
+        s += '<path class="' + cls + farCls + '" d="' + blob(r[1].map(frame)) + '"/>';
+        s += '<path class="fb ' + cls + 'f' + farCls + '" d="' + fibres(r[1], frame) + '"/>';
       });
-    });
+    };
+    neutral.forEach(function (m) { if (!tgt[m]) draw(m, "mn"); });
+    ["ms", "mp"].forEach(function (cls) { (mus[cls] || []).forEach(function (m) { draw(m, cls); }); });
     return s;
   }
 
@@ -346,7 +374,7 @@ const Figure = (function () {
       let s = '<path class="' + cls + '" d="' + limbPath(p[0], p[1], F.prof, F.n) + '"/>';
       if (id[0] === "f") return s;
       const m = (opt.one && id[1] === "F" && "ulh".indexOf(id[0]) >= 0) ? {} : mus;
-      return s + regionPaths(SIDE_MAP, id === "T" ? "T" : id[0], m, F.map, id[0] === "h" ? [] : NEUTRAL_SIDE, far);
+      return s + regionPaths(SIDE_MAP, id === "T" ? "T" : id[0], m, F.map, id[0] === "h" ? [] : NEUTRAL_SIDE, far, "tsul".indexOf(id[0]) >= 0);
     }
     const group = (ids, cls) => ids.filter((id) => parts[id]).map((id) => piece(id, cls)).join("");
     const order = opt.farOrder || ["uF", "lF", "hF", "tF", "sF", "fF"];
@@ -377,7 +405,7 @@ const Figure = (function () {
       let s = '<path class="bn" d="' + limbPath(p[0], p[1], prof, n) + '"/>';
       if (id[0] === "f") return s;
       const m = (opt.one && id[1] === "R" && "ul".indexOf(id[0]) >= 0) ? {} : mus;
-      return s + regionPaths(M, id[0], m, (q) => add(add(p[0], d, q[0] * L), n, q[1] * hw(prof, q[0], q[1] >= 0 ? "a" : "p")), NEU, "");
+      return s + regionPaths(M, id[0], m, (q) => add(add(p[0], d, q[0] * L), n, q[1] * hw(prof, q[0], q[1] >= 0 ? "a" : "p")), NEU, "", "tsul".indexOf(id[0]) >= 0);
     }
     const group = (ids) => ids.map(piece).join("");
     // torso outline in its own frame: t along pelvis→neck, s across (left = +)
@@ -763,6 +791,17 @@ const Figure = (function () {
         const lo = add(J.hip, n);
         const b = E.pad(add(lo, V(J.ang.T, -8)), add(add(J.sh, n), V(J.ang.T, 16))) + E.pad(add(lo, [-4, 0]), add(lo, [34, 0])) + E.line(add(lo, [10, 3]), [lo[0] + 10, 182]) + E.line([lo[0] - 46, 140], [lo[0] - 46, 182]);
         return { b: b, f: kit === "bar" ? E.plate(J.grN) : both(J, (g) => E.disc(g)) };
+      }
+    },
+    front: {
+      frames: [
+        FSEAT({ zT: .86, uL: 80, zuL: .5, lL: 84, zlL: .55 }),
+        FSEAT({ zT: .86, uL: 196, zuL: .8, lL: 92 })
+      ],
+      equip: function (J, kit) {
+        const top = J.neck[1] - 16, bot = J.pel[1] + 6;
+        const b = '<rect class="padr" x="97" y="' + f1(top) + '" width="46" height="' + f1(bot - top) + '" rx="7"/>' + E.pad([88, 138], [152, 138]) + E.line([104, 141], [104, 182]) + E.line([136, 141], [136, 182]);
+        return { b: b, f: kit === "bar" ? E.barF(J.grL, J.grR, 22) : E.dbl(J.grL, 0, 8) + E.dbl(J.grR, 0, 8) };
       }
     }
   };

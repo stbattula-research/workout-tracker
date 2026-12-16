@@ -25,10 +25,10 @@ Every exercise comes from **Venkat Madamala's own library** — the 76 exercises
 
 - **Today** — the day's checklist (stretches, cardio, abs, obliques) and a card per lift with sets × reps, % of max, rest, and — if you've entered your max — the weight to use, rounded to 2.5 kg / 5 lb.
 - **Logging** — weight and reps for each set, saved as you type. In Lean weeks, exercises that get a drop set have a 4th "Drop" row. Each card shows what you did last time. Tapping the timer on a set starts the rest timer for that week's rest (it vibrates/beeps when you're ready).
-- **Form guide** — tap an exercise for an animated figure doing the lift on its machine or with its weights (Side, Front or Back view where it helps), with the target muscles in red and helpers in a lighter red, a small front/back body map, setup with exact numbers, steps, the key point, common mistakes, and that week's prescription.
+- **Form guide** — tap an exercise for an animated figure doing the lift on its machine or with its weights (Side, Front or Back view where it helps), drawn as a grey anatomy figure with muscle fibres, the target muscles in orange and helpers in a lighter orange, a small front/back body map, setup with exact numbers, steps, the key point, common mistakes, and that week's prescription.
 - **Your max** — optional, per exercise. "Use" fills in an estimate from your best logged set (Epley formula), and it's labelled as an estimate. Logging never needs a max.
 - **Progress** — top set per week for every exercise you've logged, plus a weekly body-weight entry with its trend.
-- **Settings** (gear icon) — kg/lb, Auto/Light/Dark appearance, muscle highlight colour (red, or green to match the app accent), and backup export/import.
+- **Settings** (gear icon) — kg/lb, Auto/Light/Dark appearance, muscle highlight colour (orange, or green to match the app accent), and backup export/import.
 
 ## Your data
 

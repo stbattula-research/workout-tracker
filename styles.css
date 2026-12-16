@@ -246,8 +246,8 @@ div.stage { margin-top: 16px; background: var(--surface); border-radius: 22px; p
 .legend { font-size: 15px; }
 .legend p { margin: 0 0 10px; }
 .legend .k { display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--text-2); margin-bottom: 2px; }
-.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #E2483D; margin-right: 6px; vertical-align: 0; }
-.dot.soft { background: rgba(226, 72, 61, .4); }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #EE7A50; margin-right: 6px; vertical-align: 0; }
+.dot.soft { background: rgba(238, 122, 80, .45); }
 :root[data-mus="green"] .dot { background: var(--accent); }
 :root[data-mus="green"] .dot.soft { background: var(--mus-2); }
 
@@ -321,24 +321,35 @@ div.stage { margin-top: 16px; background: var(--surface); border-radius: 22px; p
 .gap-note { margin: 10px 4px 0; font-size: 14px; color: var(--text-2); }
 
 /* ---------- mannequin ---------- */
-.fig { --skin: #ECE9E6; --skin-far: #DAD6D2; --skin-line: #B3ACA6; --mus-n: #DED8D2;
-  --mus: #E2483D; --mus-soft: rgba(226, 72, 61, .40);
-  --steel: #A7ABB2; --steel-2: #C9CCD1; --pad: #2E2F33; --plate: #232326; --plate-rim: #4B4B50; --hub: #D1D3D8; --stack: #3A3B3F; --ground: #E6E6EB; }
-:root[data-theme="dark"] .fig { --skin: #5C5B60; --skin-far: #3F3F43; --skin-line: #232325; --mus-n: #535257;
-  --mus: #FF5A4E; --mus-soft: rgba(255, 90, 78, .40);
-  --steel: #7C7F86; --steel-2: #5E6167; --pad: #46474C; --plate: #0B0B0C; --plate-rim: #5A5A5F; --hub: #9EA1A7; --stack: #2B2C2F; --ground: #2C2C2E; }
+:root { --fig-light: 1; }
+.fig { --skin: #EFEFF0; --skin-far: #D7D7DA; --skin-line: #8C8C92; --mus-n: #C4C4C8; --fib: rgba(60, 60, 66, .38); --shade: rgba(40, 40, 48, .10);
+  --mus: #EE7A50; --mus-line: #B9512E; --mus-soft: rgba(238, 122, 80, .45);
+  --steel: #A7ABB2; --steel-2: #C9CCD1; --pad: #2E2F33; --pad-hi: #4A4B51; --plate: #232326; --plate-rim: #4B4B50; --plate-rim2: #36363A; --hub: #D1D3D8; --stack: #3A3B3F; --ground: #E6E6EB; }
+:root[data-theme="dark"] .fig { --skin: #77777D; --skin-far: #505055; --skin-line: #222224; --mus-n: #5F5F65; --fib: rgba(0, 0, 0, .45); --shade: rgba(0, 0, 0, .18);
+  --mus: #FF7F55; --mus-line: #A9431F; --mus-soft: rgba(255, 127, 85, .45);
+  --steel: #7C7F86; --steel-2: #5E6167; --pad: #46474C; --pad-hi: #5E5F65; --plate: #0B0B0C; --plate-rim: #5A5A5F; --plate-rim2: #2A2A2D; --hub: #9EA1A7; --stack: #2B2C2F; --ground: #2C2C2E; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .fig { --skin: #5C5B60; --skin-far: #3F3F43; --skin-line: #232325; --mus-n: #535257;
-    --mus: #FF5A4E; --mus-soft: rgba(255, 90, 78, .40);
-    --steel: #7C7F86; --steel-2: #5E6167; --pad: #46474C; --plate: #0B0B0C; --plate-rim: #5A5A5F; --hub: #9EA1A7; --stack: #2B2C2F; --ground: #2C2C2E; }
+  :root:not([data-theme="light"]) .fig { --skin: #77777D; --skin-far: #505055; --skin-line: #222224; --mus-n: #5F5F65; --fib: rgba(0, 0, 0, .45); --shade: rgba(0, 0, 0, .18);
+    --mus: #FF7F55; --mus-line: #A9431F; --mus-soft: rgba(255, 127, 85, .45);
+    --steel: #7C7F86; --steel-2: #5E6167; --pad: #46474C; --pad-hi: #5E5F65; --plate: #0B0B0C; --plate-rim: #5A5A5F; --plate-rim2: #2A2A2D; --hub: #9EA1A7; --stack: #2B2C2F; --ground: #2C2C2E; }
 }
-:root[data-mus="green"] .fig { --mus: #30D158; --mus-soft: rgba(48, 209, 88, .38); }
+:root[data-mus="green"] .fig { --mus: #30D158; --mus-line: #1C8A39; --mus-soft: rgba(48, 209, 88, .42); }
 .fig .bn { fill: var(--skin); stroke: var(--skin-line); stroke-width: 1; stroke-linejoin: round; }
 .fig .bf { fill: var(--skin-far); stroke: var(--skin-line); stroke-width: .8; stroke-linejoin: round; }
 .fig .neck { stroke: var(--skin); stroke-linecap: round; }
 .fig .mn { fill: var(--mus-n); stroke: var(--skin-line); stroke-width: .6; stroke-linejoin: round; }
 .fig .mn.far { opacity: .6; }
-.fig .mp { fill: var(--mus); stroke: color-mix(in srgb, var(--mus) 70%, #000); stroke-width: .6; }
+.fig .mp { fill: var(--mus); stroke: var(--mus-line); stroke-width: .6; }
+.fig .sh { fill: var(--shade); stroke: none; }
+.fig .fb { fill: none; stroke: var(--fib); stroke-width: .45; stroke-linecap: round; }
+.fig .fb.mpf { stroke: var(--mus-line); stroke-opacity: .55; }
+.fig .fb.msf { stroke: var(--mus-line); stroke-opacity: .35; }
+.fig .fb.far { opacity: .6; }
+.fig .eqp { fill: var(--steel); stroke: var(--plate-rim); stroke-width: 1; }
+.fig .padr { fill: var(--pad); stroke: var(--pad-hi); stroke-width: 1.5; }
+.fig .padhi { stroke: var(--pad-hi); stroke-linecap: round; }
+.fig .pltr2 { fill: none; stroke: var(--plate-rim2); stroke-width: 1; }
+.fig .eqcap { stroke: var(--hub); stroke-linecap: round; }
 .fig .ms { fill: var(--mus-soft); stroke: none; }
 .fig .far.mp, .fig .far.ms { opacity: .6; }
 .fig .spine { stroke: var(--skin-line); stroke-width: .8; }

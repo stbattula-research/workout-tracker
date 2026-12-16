@@ -1,5 +1,5 @@
 /* Offline support: serve the app from cache, refresh the cache in the background. */
-const CACHE = "wt-v2-2";
+const CACHE = "wt-v2-3";
 const FILES = ["./", "index.html", "styles.css", "data.js", "figure.js", "app.js", "manifest.webmanifest", "icon.svg", "apple-touch-icon.png", "icon-512.png"];
 
 self.addEventListener("install", function (e) {
