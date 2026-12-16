@@ -117,7 +117,7 @@ svg { display: block; }
 .block-name em { font-style: normal; color: var(--accent-ink); }
 .block-meta { color: var(--text-2); font-size: 13px; text-align: right; }
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
-.stat b { display: block; font-size: 22px; font-weight: 700; letter-spacing: -.01em; line-height: 1.15; }
+.stat b { display: block; font-size: 22px; font-weight: 700; letter-spacing: -.01em; line-height: 1.15; white-space: nowrap; font-size: clamp(18px, 5.4vw, 22px); }
 .stat span { display: block; font-size: 13px; color: var(--text-2); margin-top: 2px; }
 .block-note { margin: 14px 0 0; font-size: 15px; color: var(--text-2); }
 
