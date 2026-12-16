@@ -499,5 +499,15 @@ const NAME_ALIASES = {};
    Exercises listed here show the image first in the form guide; the rest use the drawn animation. */
 const AI_IMAGES = {
   "Wide-grip lat pulldown": "wide-grip-lat-pulldown",
-  "Barbell curl": "barbell-curl"
+  "Seated cable row": "seated-cable-row",
+  "One-arm dumbbell row": "one-arm-dumbbell-row",
+  "Barbell curl": "barbell-curl",
+  "Preacher curl (EZ bar)": "preacher-curl-ez-bar",
+  "Dumbbell hammer curl": "dumbbell-hammer-curl",
+  "Seated barbell wrist curl": "seated-barbell-wrist-curl",
+  "Farmer's carry": "farmers-carry",
+  "Crunch": "crunch",
+  "Dead bug": "dead-bug",
+  "Russian twist": "russian-twist",
+  "Bird dog": "bird-dog"
 };
