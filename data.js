@@ -494,3 +494,10 @@ const LIBRARY = {
 
 /* names the old app stored that differ from today's display names */
 const NAME_ALIASES = {};
+
+/* AI-generated anatomy images (img/ex/<slug>.webp, thumbnail <slug>-t.webp).
+   Exercises listed here show the image first in the form guide; the rest use the drawn animation. */
+const AI_IMAGES = {
+  "Wide-grip lat pulldown": "wide-grip-lat-pulldown",
+  "Barbell curl": "barbell-curl"
+};

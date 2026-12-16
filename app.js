@@ -290,7 +290,7 @@
       let s = '<div class="row"><span class="n">' + n + '</span><span class="grow"><span class="t">' + label + '</span><span class="s">2 exercises · 3 sets × 20 reps each</span></span></div>';
       names.forEach(function (name) {
         const id = "core:" + name;
-        s += '<div class="sub"><span class="thumbs">' + Figure.thumb(LIBRARY[name]) + '</span><button type="button" class="grow" data-open="' + esc(name) + '" data-core="1"><span class="t">' + esc(disp(name)) + '</span><span class="s">3 × 20 · form guide ›</span></button>' + checkBtn(id, isChecked(w, d, id), disp(name)) + "</div>";
+        s += '<div class="sub"><span class="thumbs">' + thumbHTML(name) + '</span><button type="button" class="grow" data-open="' + esc(name) + '" data-core="1"><span class="t">' + esc(disp(name)) + '</span><span class="s">3 × 20 · form guide ›</span></button>' + checkBtn(id, isChecked(w, d, id), disp(name)) + "</div>";
       });
       return s;
     };
@@ -314,7 +314,7 @@
     const done = exDone(w, d, name);
     const mus = (ex.m || []).map((m) => MUSCLE_NAMES[m]).join(", ");
     let h = '<article class="ex" data-name="' + esc(name) + '" data-drop="' + (drop ? 1 : 0) + '">';
-    h += '<button type="button" class="ex-head" data-open="' + esc(name) + '"><span class="ex-thumb">' + Figure.thumb(ex) +
+    h += '<button type="button" class="ex-head" data-open="' + esc(name) + '"><span class="ex-thumb">' + thumbHTML(name) +
       '<span class="check' + (done ? " on" : "") + '">' + CHECK_SVG + "</span></span>" +
       '<span class="ex-title"><span class="name">' + esc(disp(name)) + (drop ? '<span class="badge">Drop set</span>' : "") + "</span>" +
       '<span class="mus">' + esc(mus) + '</span><span class="form-link">Form guide ›</span></span></button>';
@@ -374,7 +374,11 @@
     const dv = Figure.defaultView(ex);
     const vName = { side: "Side", front: "Front", back: "Back" };
     let h = '<p class="kicker">' + esc(ex.g === "Abs" ? (ex.m.indexOf("obliques") >= 0 ? "Obliques" : "Abs / core") : ex.g) + "</p><h1 id=\"sheet-title\">" + esc(disp(name)) + "</h1>";
-    h += '<div class="stage">' + (views.length > 1 ? '<div class="seg" role="tablist">' + views.map((v) => '<button type="button" role="tab" data-view="' + v + '" class="' + (v === dv ? "on" : "") + '" aria-selected="' + (v === dv) + '">' + vName[v] + "</button>").join("") + "</div>" : "") +
+    const slug = aiSlug(name);
+    const tabs = (slug ? ["photo"] : []).concat(views), first = slug ? "photo" : dv;
+    vName.photo = "3D";
+    h += '<div class="stage' + (slug ? " photo" : "") + '">' + (tabs.length > 1 ? '<div class="seg" role="tablist">' + tabs.map((v) => '<button type="button" role="tab" data-view="' + v + '" class="' + (v === first ? "on" : "") + '" aria-selected="' + (v === first) + '">' + vName[v] + "</button>").join("") + "</div>" : "") +
+      (slug ? '<img class="stage-img" src="img/ex/' + slug + '.webp" alt="' + esc(disp(name)) + ', anatomy image with target muscles highlighted" decoding="async">' : "") +
       '<div class="stage-fig" id="stage"></div><div class="stage-foot"><span class="phase" id="phase"></span><button type="button" class="play" id="play" aria-label="Pause animation"><svg viewBox="0 0 14 14"><rect x="2" y="1.5" width="3.5" height="11" rx="1"/><rect x="8.5" y="1.5" width="3.5" height="11" rx="1"/></svg></button></div></div>';
     const tgt = (ex.m || []).map((m) => MUSCLE_NAMES[m]), also = (ex.m2 || []).map((m) => MUSCLE_NAMES[m]);
     h += '<div class="card muscles">' + Figure.bodyMap(ex) + '<div class="legend"><p><span class="k">Target</span><span class="dot"></span>' + tgt.join("<br><span class=\"dot\"></span>") + "</p>" +
@@ -409,6 +413,11 @@
     const phase = $("#phase");
     stageCtl = Figure.mount($("#stage"), ex, function (label) { phase.textContent = label; });
     $("#sheet-body").dataset.name = name;
+  }
+  function aiSlug(name) { return typeof AI_IMAGES !== "undefined" ? AI_IMAGES[name] : null; }
+  function thumbHTML(name) {
+    const slug = aiSlug(name);
+    return slug ? '<img class="ai-thumb" src="img/ex/' + slug + '-t.webp" alt="" loading="lazy" decoding="async">' : Figure.thumb(LIBRARY[name]);
   }
   function rxTargetText(name, b, t) {
     if (LIBRARY[name].assist) return "Log the assist weight. Lower assist = more of your own strength.";
@@ -450,7 +459,8 @@
     const seg = ev.target.closest(".seg button[data-view]");
     if (seg && stageCtl) {
       $$(".stage .seg button").forEach((b) => { b.classList.toggle("on", b === seg); b.setAttribute("aria-selected", b === seg); });
-      stageCtl.setView(seg.dataset.view);
+      $(".stage").classList.toggle("photo", seg.dataset.view === "photo");
+      if (seg.dataset.view !== "photo") stageCtl.setView(seg.dataset.view);
       return;
     }
     if (ev.target.closest("#play") && stageCtl) {
@@ -660,7 +670,7 @@
       h += '<div class="list">';
       names.forEach(function (n) {
         const ex = LIBRARY[n];
-        h += '<button type="button" class="lib-row" data-open="' + esc(n) + '"><span class="ex-thumb">' + Figure.thumb(ex) + '</span><span class="grow"><span class="t">' + esc(disp(n)) + '</span><span class="s">' + esc((ex.m || []).map((m) => MUSCLE_NAMES[m]).join(", ")) + "</span></span></button>";
+        h += '<button type="button" class="lib-row" data-open="' + esc(n) + '"><span class="ex-thumb">' + thumbHTML(n) + '</span><span class="grow"><span class="t">' + esc(disp(n)) + '</span><span class="s">' + esc((ex.m || []).map((m) => MUSCLE_NAMES[m]).join(", ")) + "</span></span></button>";
       });
       h += "</div></div>";
     });

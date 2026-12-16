@@ -57,4 +57,5 @@ No build step — plain HTML, CSS and JavaScript, served by GitHub Pages from th
 - `data.js` — the plan: dates, rotations, blocks, A/B/C lists and Venkat's 76 exercises with form notes
 - `figure.js` — the animated anatomical figures, machines and muscle maps
 - `app.js` — rendering, logging, timer, progress, settings
+- `img/ex/` — AI-generated anatomy images (Higgsfield) for the exercises listed in `AI_IMAGES` in `data.js`; they open on a "3D" tab in the form guide, with the drawn animation still on the Side/Front/Back tabs
 - `sw.js`, `manifest.webmanifest`, icons — offline support and home-screen app
